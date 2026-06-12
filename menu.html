@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Control Táctico - R6 Siege</title>
+    <style>
+        /* Configuración global de la pantalla completa */
+        body {
+            background-image: url('https://www.gamewallpapers.com/download.php?img=wallpaper_tom_clancys_rainbow_six_siege_06_1920x1080.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Capa de tono oscuro y azulado para ambientar el juego */
+        .filtro-pantalla {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 15, 23, 0.85) 0%, rgba(0, 40, 60, 0.6) 100%);
+            z-index: 1;
+        }
+
+        /* Contenedor que envuelve todo el contenido real */
+        .interfaz-completa {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 60px;
+            box-sizing: border-box;
+        }
+
+        /* BARRA SUPERIOR */
+        .barra-superior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid rgba(0, 210, 255, 0.6);
+            padding-bottom: 15px;
+        }
+
+        .logo-r6 {
+            height: 55px;
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.8));
+        }
+
+        .texto-cabecera {
+            text-align: right;
+        }
+
+        .titulo-principal {
+            font-size: 28px;
+            letter-spacing: 5px;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .sub-codigo {
+            font-size: 12px;
+            color: #ffb700;
+            letter-spacing: 6px;
+            font-family: monospace;
+            margin-top: 5px;
+        }
+
+        /* CONTENEDOR DE TARJETAS */
+        .zona-bloques {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin: 40px 0;
+            flex-grow: 1;
+        }
+
+        .columna-tactica {
+            flex: 1;
+            background-color: rgba(15, 22, 32, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #ffb700;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .columna-tactica:hover {
+            transform: translateY(-5px);
+            border-color: #00d2ff;
+            box-shadow: 0 15px 35px rgba(0, 210, 255, 0.2);
+        }
+
+        .numero-sector {
+            font-size: 12px;
+            color: #00d2ff;
+            letter-spacing: 3px;
+            font-family: monospace;
+        }
+
+        .nombre-sector {
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin: 10px 0 20px 0;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .descripcion-sector {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #aaaaaa;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        /* BOTONES */
+        .enlace-despliegue {
+            display: block;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(90deg, #1f2731 0%, #161b22 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 18px;
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .enlace-despliegue:hover {
+            background: #00d2ff;
+            color: #0a0f17;
+            border-color: #ffffff;
+            box-shadow: 0 0 15px #00d2ff;
+            cursor: pointer;
+        }
+
+        /* BARRA INFERIOR */
+        .barra-inferior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 15px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #666666;
+        }
+
+        .estado-alerta {
+            color: #ff3333;
+            font-weight: bold;
+            animation: parpadeo 2s infinite;
+        }
+
+        @keyframes parpadeo {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="filtro-pantalla"></div>
+
+<div class="interfaz-completa">
+
+    <!-- BARRA SUPERIOR -->
+    <div class="barra-superior">
+        <img src="https://toppng.com/uploads/preview/campeonato-mexicano-season-logo-rainbow-six-siege-mexico-11562904205mwafe1evqy.png" alt="R6 Logo" class="logo-r6">
+        <div class="texto-cabecera">
+            <h1 class="titulo-principal">MENU DE OPERACIONES</h1>
+            <div class="sub-codigo">// ACCESO_DE_REPOSITORIO_DE_TRABAJOS</div>
+        </div>
+    </div>
+
+    <!-- ZONA CENTRAL -->
+    <div class="zona-bloques">
+
+        <!-- COLUMNA 1: FORMULARIO -->
+        <div class="columna-tactica">
+            <div>
+                <div class="numero-sector">SECTOR_01 // PRINCIPAL</div>
+                <h2 class="nombre-sector">Fase de Registro</h2>
+                <p class="descripcion-sector">Acceso directo al formulario oficial de inscripción diseñado con los esquemas de color corporativos y estructura limpia de datos.</p>
+            </div>
+            <a href="formulario.html" class="enlace-despliegue">DESPLEGAR ACTIVIDAD</a>
+        </div>
+
+        <!-- COLUMNA 2: TABLA PERIÓDICA -->
+        <div class="columna-tactica" style="border-top-color: #00d2ff;">
+            <div>
+                <div class="numero-sector">SECTOR_02 // QUÍMICA</div>
+                <h2 class="nombre-sector">Tabla Periódica</h2>
+                <p class="descripcion-sector">Estructura maquetada mediante tablas HTML avanzadas que clasifica perfectamente los elementos químicos por sus respectivos grupos y colores.</p>
+            </div>
+            <!-- Apunta exactamente a tu archivo de la subcarpeta -->
+            <a href="grafic/tablaperiodica.html.html" class="enlace-despliegue">DESPLEGAR ACTIVIDAD</a>
+        </div>
+
+        <!-- COLUMNA 3: MAPA INTERACTIVO -->
+        <div class="columna-tactica">
+            <div>
+                <div class="numero-sector">SECTOR_03 // CARTOGRAFÍA</div>
+                <h2 class="nombre-sector">Mapa de España</h2>
+                <p class="descripcion-sector">Práctica interactiva utilizando mapas de imágenes integrados para navegar por las diferentes Comunidades Autónomas con enlaces directos.</p>
+            </div>
+            <!-- Apunta exactamente al archivo mapa que me pasaste -->
+            <a href="index.html.html" class="enlace-despliegue">DESPLEGAR ACTIVIDAD</a>
+        </div>
+
+    </div>
+
+    <!-- BARRA INFERIOR -->
+    <div class="barra-inferior">
+        <span class="estado-alerta">> SISTEMA OPERATIVO EMULADO: CONEXIÓN SEGURA // DESTINO: EVALUACIÓN</span>
+        <span>USER_ID: ALUMNO_2026 // PING: 12MS // STATUS: ONLINE</span>
+    </div>
+
+</div>
+
+</body>
+</html>
